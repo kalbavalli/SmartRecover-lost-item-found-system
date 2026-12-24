@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block title %}Browse Items | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+        <h2>Lost and Found Items</h2>
+        <p>Search for belongings reported by other users.</p>
+    </div>
+
+    <form method="GET" action="{{ url_for('reports') }}" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search item name, description or location..."
+            value="{{ request.args.get('search', '') }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Documents">Documents</option>
+            <option value="Bags">Bags</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Jewellery">Jewellery</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Keys">Keys</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <select name="type">
+            <option value="">Lost and Found</option>
+            <option value="Lost">Lost Items</option>
+            <option value="Found">Found Items</option>
+        </select>
+
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+
+        <a href="{{ url_for('reports') }}" class="btn btn-secondary">
+            Clear
+        </a>
+
+    </form>
+
+
+    <div class="item-grid">
+
+        {% for item in reports %}
+
+        <div class="item-card">
+
+            {% if item.image %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                    alt="{{ item.item_name }}"
+                    class="item-image"
+                >
+            {% else %}
+                <div class="item-placeholder">📦</div>
+            {% endif %}
+
+            <div class="item-card-content">
+
+                <span class="status-badge">
+                    {{ item.report_type }}
+                </span>
+
+                <h3>{{ item.item_name }}</h3>
+
+                <p><strong>Category:</strong> {{ item.category }}</p>
+
+                <p><strong>Location:</strong> {{ item.location }}</p>
+
+                <p><strong>Reported by:</strong> {{ item.name }}</p>
+
+                <a
+                    href="{{ url_for('report_detail', report_id=item.id) }}"
+                    class="btn btn-primary"
+                >
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>No matching items found</h3>
+            <p>Try another search or check back later.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

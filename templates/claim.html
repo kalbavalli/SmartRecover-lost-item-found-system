@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Claim Item | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-card">
+
+        <div class="auth-icon">🤝</div>
+
+        <h2>Claim This Item</h2>
+
+        <p class="form-description">
+            Provide information to help verify that this item belongs to you.
+        </p>
+
+        <div class="match-source">
+
+            <h3>Item Details</h3>
+
+            <h2>{{ item.item_name }}</h2>
+
+            <p><strong>Category:</strong> {{ item.category }}</p>
+
+            <p><strong>Location:</strong> {{ item.location }}</p>
+
+            <p><strong>Type:</strong> {{ item.report_type }}</p>
+
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label for="explanation">
+                    Why does this item belong to you?
+                </label>
+
+                <textarea
+                    id="explanation"
+                    name="explanation"
+                    rows="6"
+                    placeholder="Describe unique identifying details, when you lost it, or other information that can verify your ownership..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Submit Claim
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            <a href="{{ url_for('report_detail', report_id=item.id) }}">
+                Back to Item Details
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Matches | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+        <h2>🤖 Smart Item Matches</h2>
+        <p>Possible matching items based on name, description, category and location.</p>
+    </div>
+
+    <div class="match-source">
+
+        <h3>Your Reported Item</h3>
+
+        <h2>{{ source.item_name }}</h2>
+
+        <p><strong>Type:</strong> {{ source.report_type }}</p>
+        <p><strong>Category:</strong> {{ source.category }}</p>
+        <p><strong>Location:</strong> {{ source.location }}</p>
+
+    </div>
+
+
+    <h2 class="match-heading">Potential Matching Items</h2>
+
+    {% if matches %}
+
+    <div class="item-grid">
+
+        {% for result in matches %}
+
+        <div class="item-card">
+
+            {% if result.item.image %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/' + result.item.image) }}"
+                    alt="{{ result.item.item_name }}"
+                    class="item-image"
+                >
+
+            {% else %}
+
+                <div class="item-placeholder">📦</div>
+
+            {% endif %}
+
+            <div class="item-card-content">
+
+                <span class="status-badge">
+                    {{ result.item.report_type }}
+                </span>
+
+                <h3>{{ result.item.item_name }}</h3>
+
+                <p><strong>Category:</strong> {{ result.item.category }}</p>
+
+                <p><strong>Location:</strong> {{ result.item.location }}</p>
+
+                <div class="match-score">
+
+                    <span>Match Score</span>
+
+                    <strong>{{ result.score }}%</strong>
+
+                </div>
+
+                <a
+                    href="{{ url_for('report_detail', report_id=result.item.id) }}"
+                    class="btn btn-primary"
+                >
+                    View Matching Item
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-icon">🔍</div>
+
+        <h3>No Potential Matches Found</h3>
+
+        <p>
+            We couldn't find a sufficiently similar report yet.
+            Check again when more items are reported.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <div class="center-button">
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

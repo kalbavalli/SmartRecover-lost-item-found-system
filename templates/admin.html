@@ -1,0 +1,205 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="page-section">
+
+    <div class="section-heading">
+        <h2>⚙️ Admin Dashboard</h2>
+        <p>Manage item reports and ownership claims.</p>
+    </div>
+
+
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <h3>{{ reports|length }}</h3>
+            <p>Total Reports</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ claims|length }}</h3>
+            <p>Total Claims</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>{{ claims|selectattr('status', 'equalto', 'Pending')|list|length }}</h3>
+            <p>Pending Claims</p>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-section">
+
+        <h2>All Reported Items</h2>
+
+        {% if reports %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item Name</th>
+                        <th>Type</th>
+                        <th>Reported By</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in reports %}
+
+                    <tr>
+
+                        <td>{{ item.id }}</td>
+
+                        <td>{{ item.item_name }}</td>
+
+                        <td>{{ item.report_type }}</td>
+
+                        <td>{{ item.name }}</td>
+
+                        <td>{{ item.status }}</td>
+
+                        <td>
+
+                            <a
+                                href="{{ url_for('report_detail', report_id=item.id) }}"
+                                class="table-link"
+                            >
+                                View
+                            </a>
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('delete_report', report_id=item.id) }}"
+                                class="inline-form"
+                                onsubmit="return confirm('Are you sure you want to delete this report?');"
+                            >
+
+                                <button type="submit" class="delete-button">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No reports available</h3>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="dashboard-section">
+
+        <h2>Ownership Claim Requests</h2>
+
+        {% if claims %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Claim ID</th>
+                        <th>Item Name</th>
+                        <th>Claimed By</th>
+                        <th>Explanation</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for claim in claims %}
+
+                    <tr>
+
+                        <td>{{ claim.id }}</td>
+
+                        <td>{{ claim.item_name }}</td>
+
+                        <td>{{ claim.name }}</td>
+
+                        <td>{{ claim.explanation }}</td>
+
+                        <td>{{ claim.status }}</td>
+
+                        <td>
+
+                            {% if claim.status == 'Pending' %}
+
+                            <a
+                                href="{{ url_for('update_claim', claim_id=claim.id, action='approve') }}"
+                                class="table-link"
+                                onclick="return confirm('Approve this claim?');"
+                            >
+                                Approve
+                            </a>
+
+                            <a
+                                href="{{ url_for('update_claim', claim_id=claim.id, action='reject') }}"
+                                class="delete-button"
+                                onclick="return confirm('Reject this claim?');"
+                            >
+                                Reject
+                            </a>
+
+                            {% else %}
+
+                            <span>{{ claim.status }}</span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h3>No claims submitted yet</h3>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

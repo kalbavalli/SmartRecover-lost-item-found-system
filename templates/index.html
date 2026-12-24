@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-content">
+        <span class="hero-tag">SMART LOST & FOUND PLATFORM</span>
+
+        <h1>
+            Lost Something?<br>
+            <span>Let's Find It Together.</span>
+        </h1>
+
+        <p>
+            SmartRecover helps people report lost belongings,
+            discover found items and reconnect with their
+            valuable possessions through smart matching.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('reports') }}" class="btn btn-primary">
+                Explore Items
+            </a>
+
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('report') }}" class="btn btn-secondary">
+                    Report an Item
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">
+                    Get Started
+                </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="hero-image">
+        <div class="hero-icon">🔍</div>
+        <h3>Find. Connect. Recover.</h3>
+        <p>Your lost belongings deserve a second chance.</p>
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <div class="section-heading">
+        <h2>How SmartRecover Works</h2>
+        <p>A simple way to reconnect people with their belongings.</p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>Report an Item</h3>
+            <p>
+                Submit details about your lost or found belongings
+                with a description and photograph.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤖</div>
+            <h3>Smart Matching</h3>
+            <p>
+                Find potentially matching lost and found reports
+                using item details, category and location.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🤝</div>
+            <h3>Recover Your Item</h3>
+            <p>
+                Submit an ownership claim and reconnect with
+                your valuable belongings.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="recent-section">
+
+    <div class="section-heading">
+        <h2>Recently Reported Items</h2>
+        <p>Explore the latest lost and found reports.</p>
+    </div>
+
+    <div class="item-grid">
+
+        {% for item in reports %}
+
+        <div class="item-card">
+
+            {% if item.image %}
+                <img
+                    src="{{ url_for('static', filename='uploads/' + item.image) }}"
+                    alt="{{ item.item_name }}"
+                    class="item-image"
+                >
+            {% else %}
+                <div class="item-placeholder">📦</div>
+            {% endif %}
+
+            <div class="item-card-content">
+
+                <span class="status-badge">
+                    {{ item.report_type }}
+                </span>
+
+                <h3>{{ item.item_name }}</h3>
+
+                <p>{{ item.category }}</p>
+
+                <p>📍 {{ item.location }}</p>
+
+                <a
+                    href="{{ url_for('report_detail', report_id=item.id) }}"
+                    class="btn btn-primary"
+                >
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <div class="empty-icon">🔎</div>
+            <h3>No items reported yet</h3>
+            <p>Be the first person to report a lost or found item.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="center-button">
+        <a href="{{ url_for('reports') }}" class="btn btn-secondary">
+            View All Reports
+        </a>
+    </div>
+
+</section>
+
+
+<section class="cta-section">
+
+    <h2>Have You Found Something?</h2>
+
+    <p>
+        Your small action could help someone recover something important.
+    </p>
+
+    <a href="{{ url_for('report') }}" class="btn btn-light">
+        Report Found Item
+    </a>
+
+</section>
+
+{% endblock %}

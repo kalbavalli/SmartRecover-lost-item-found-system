@@ -1,0 +1,115 @@
+
+{% extends "base.html" %}
+
+{% block title %}Report Item | SmartRecover{% endblock %}
+
+{% block content %}
+
+<section class="form-section">
+
+    <div class="form-card">
+
+        <h2>Report a Lost or Found Item</h2>
+
+        <p class="form-description">
+            Provide accurate details to help identify and recover the item.
+        </p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label for="report_type">Report Type</label>
+
+                <select id="report_type" name="report_type" required>
+                    <option value="">Select report type</option>
+                    <option value="Lost">I Lost an Item</option>
+                    <option value="Found">I Found an Item</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="item_name">Item Name</label>
+
+                <input
+                    type="text"
+                    id="item_name"
+                    name="item_name"
+                    placeholder="Example: Black Wallet"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+
+                <select id="category" name="category" required>
+                    <option value="">Select category</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Clothing">Clothing</option>
+                    <option value="Jewellery">Jewellery</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Keys">Keys</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Item Description</label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe the item, its colour, brand and identifying features..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Lost or Found Location</label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="Example: College Library"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="item_date">Date Lost or Found</label>
+
+                <input
+                    type="date"
+                    id="item_date"
+                    name="item_date"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload Item Photograph</label>
+
+                <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/png,image/jpeg,image/jpg,image/gif,image/webp"
+                >
+
+                <small>Accepted formats: JPG, JPEG, PNG, GIF and WEBP.</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+                Submit Report
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}
